@@ -1,0 +1,3 @@
+{"name":"neon-monopoly","private":true,"workspaces":["server","client"],
+"scripts":{"dev:server":"npm -w server run dev","dev:client":"npm -w client run dev","build":"npm -w client run build && npm -w server run build","migrate":"npm -w server run migrate","start":"npm -w server run start","test":"npm -w server test"},
+"engines":{"node":">=20"}}

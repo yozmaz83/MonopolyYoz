@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{margin:0;background:#17171D;color:#F5F5FF;font-family:Manrope,Inter,system-ui,sans-serif;font-size:16px;overflow-x:hidden}
+.surface{background:linear-gradient(160deg,#333646,#292B36);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.35)}
+.neon-active{box-shadow:0 0 0 1.5px #4DEEEA,0 0 22px rgba(77,238,234,.28)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
