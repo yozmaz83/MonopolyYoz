@@ -1,3 +1,17 @@
-{"name":"client","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build"},
-"dependencies":{"react":"^18.3.1","react-dom":"^18.3.1","framer-motion":"^11.3.0","zustand":"^4.5.4","socket.io-client":"^4.7.5"},
-"devDependencies":{"vite":"^5.3.4","@vitejs/plugin-react":"^4.3.1","typescript":"^5.5.4","tailwindcss":"^3.4.7","postcss":"^8.4.40","autoprefixer":"^10.4.19","@types/react":"^18.3.3","@types/react-dom":"^18.3.0"}}
+{
+  "name": "yozmaz-monopoly",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/board.test.js && node test/scenario.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "three": "0.160.0"
+  }
+}

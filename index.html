@@ -1,3 +1,93 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><title>Neon Monopoly</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet"/></head>
-<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17120e">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="YOZMAZ MONOPOLY">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png">
+<title>YOZMAZ MONOPOLY</title>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three-addons/"}}</script>
+<link rel="stylesheet" href="/css/yozmaz.css">
+</head>
+<body>
+<div id="net" role="status" aria-live="polite" hidden></div>
+
+<div id="app">
+ <nav id="nav" aria-label="Разделы">
+  <div class="brand"><img src="/brand/mark-cream.png" alt=""><span>YOZMAZ</span></div>
+  <button type="button" data-tab="play" aria-current="page"><span data-emb="dice"></span>Играть</button>
+  <button type="button" data-tab="rules"><span data-emb="news"></span>Правила</button>
+  <button type="button" data-tab="profile"><span data-emb="star"></span>Профиль</button>
+  <button type="button" data-tab="settings"><span data-emb="radio"></span>Настройки</button>
+  <button type="button" data-tab="about" aria-label="О проекте"><span data-emb="film"></span>Проект</button>
+ </nav>
+
+ <div id="views">
+  <section id="v-play" class="view" aria-label="Играть">
+   <div id="lobby" style="display:contents">
+    <div class="poster"><h1 class="logo"><img src="/brand/mark-cream.png" alt=""><b>YOZMAZ</b><span>MONOPOLY</span></h1><p class="tag">Онлайн-игра для 2–8 игроков. Отправьте друзьям код комнаты — и бросайте кубики.</p></div>
+    <div class="card">
+     <label>Ваше имя<input id="nm" maxlength="16" autocomplete="nickname" enterkeyhint="done"></label>
+     <button class="btn" id="cr" type="button">Создать комнату</button>
+     <div class="or">или войдите по коду</div>
+     <div class="row"><input id="cd2" placeholder="Код комнаты" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="Код комнаты"><button class="btn alt" id="jn" type="button">Войти</button></div>
+     <p id="err" class="err" role="alert"></p>
+    </div>
+    <div class="mascot" id="mascot-lobby" data-mascot></div>
+   </div>
+   <div id="wait" style="display:contents" hidden>
+    <div class="poster"><h1 class="logo"><img src="/brand/mark-cream.png" alt=""><b>YOZMAZ</b><span>MONOPOLY</span></h1></div>
+    <div class="card">
+     <label>Код комнаты</label>
+     <div class="code" id="wcode" aria-live="polite"></div>
+     <div id="wlist" aria-label="Игроки в комнате"></div>
+     <div class="row"><button class="btn alt" id="cp" type="button">Скопировать ссылку</button><button class="btn" id="st" type="button">Начать игру</button></div>
+     <p class="note" id="wn" aria-live="polite"></p>
+    </div>
+   </div>
+  </section>
+
+  <section id="v-rules" class="view" aria-label="Правила" hidden><h2>Правила</h2><div class="card prose" id="rules-body"></div></section>
+  <section id="v-profile" class="view" aria-label="Профиль" hidden><h2>Профиль</h2>
+   <div class="card"><label>Имя по умолчанию<input id="pname" maxlength="16" autocomplete="nickname"></label><p class="note">Имя хранится только в этом браузере и подставляется при создании комнаты или входе по коду.</p></div>
+   <div class="card"><h3>Ваши партии</h3><div class="stats"><div><b id="s-games">0</b><small>сыграно</small></div><div><b id="s-wins">0</b><small>побед</small></div><div><b id="s-rate">—</b><small>побед в %</small></div></div><p class="note">Считается на этом устройстве, никуда не отправляется.</p><button class="ghost" id="preset" type="button">Сбросить профиль</button></div>
+   <div class="mascot" data-mascot></div>
+  </section>
+  <section id="v-settings" class="view" aria-label="Настройки" hidden><h2>Настройки</h2><div class="card" id="settings-body"></div></section>
+  <section id="v-about" class="view" aria-label="О проекте" hidden><h2>О проекте</h2><div class="card prose" id="about-body"></div></section>
+ </div>
+</div>
+
+<div id="game" hidden>
+ <header class="hd"><img src="/brand/mark-cream.png" alt=""><b class="wm">YOZMAZ</b><span class="rc" id="rc"></span><button class="ghost" id="mb" type="button" aria-haspopup="dialog">Меню</button></header>
+ <div id="stage">
+  <canvas id="cv" role="img" aria-label="Игровая доска: 40 клеток по периметру, фишки и кубики"></canvas>
+  <div id="turn"></div><div id="rd" aria-live="polite"></div><div id="bn" role="status" aria-live="assertive"></div>
+  <button class="ghost" id="rv" type="button">Сбросить вид</button>
+  <div id="mas" hidden></div>
+  <div id="ld">Загрузка доски…</div>
+ </div>
+ <div id="side">
+  <aside id="deed" aria-live="polite" aria-label="Карточка клетки"></aside>
+  <div id="pls" role="list"></div>
+  <p id="msg" aria-live="polite"></p>
+  <div id="acts"></div>
+ </div>
+ <div id="menu" hidden role="dialog" aria-modal="true" aria-label="Меню игры">
+  <div class="pane">
+   <div class="tabs" role="tablist"><button role="tab" data-mt="log" aria-selected="true">Журнал</button><button role="tab" data-mt="chat" aria-selected="false">Чат</button><button role="tab" data-mt="rules" aria-selected="false">Правила</button><button role="tab" data-mt="set" aria-selected="false">Настройки</button></div>
+   <div class="body" id="mt-log"><div class="lg" id="lgl"></div></div>
+   <div class="body" id="mt-chat" hidden><div class="lg" id="lgc" style="flex:1;overflow:auto"></div><div class="row"><input id="ci" placeholder="Сообщение" maxlength="200" enterkeyhint="send" aria-label="Сообщение в чат"><button class="btn alt" id="cs" type="button">Отправить</button></div></div>
+   <div class="body prose" id="mt-rules" hidden></div>
+   <div class="body" id="mt-set" hidden></div>
+   <button class="btn no" id="mx" type="button">Закрыть</button>
+  </div>
+ </div>
+</div>
+
+<script src="/data/board-validate.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

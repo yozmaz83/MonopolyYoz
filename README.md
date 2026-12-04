@@ -1,14 +1,24 @@
-# NEON MONOPOLY
-Server-authoritative multiplayer Monopoly. React+Vite+Tailwind+Framer Motion+Zustand / Node+Express+Socket.IO / PostgreSQL.
+# YOZMAZ MONOPOLY (v0.4)
+Онлайн-игра для 2–8 игроков: Node + Express + Socket.IO + Three.js. Сервер — единственный источник правды (кубики, ходы, деньги, рента, тюрьма, банкротство, победа). Комнаты хранятся в памяти.
+Стиль — нарисованный эфир 1930-х: тушь, сел-шейдинг, бумага, киноварь/бирюза/горчица. Все названия, эмблемы, карточки и фишки оригинальные.
 
-## Local
-1. `cp .env.example .env` and set DATABASE_URL, SESSION_SECRET
-2. `npm install && npm run migrate`
-3. `npm run dev:server` and `npm run dev:client`
+## Запуск
+    npm install
+    npm start        # http://localhost:3000 (PORT берётся из окружения)
+    npm test         # проверка данных поля + сценарий двух игроков через настоящий server.js
 
-## Railway
-New project -> deploy repo -> add PostgreSQL -> set SESSION_SECRET, CLIENT_ORIGIN. `railway.json` runs migrations on start; `/health` is the healthcheck. The server serves `client/dist`.
+## Деплой на Railway
+Загрузите содержимое папки в GitHub-репозиторий (server.js и package.json в корне) → Railway → Deploy from GitHub → Generate Domain. Переменные не нужны.
 
-## Status (see TODO in code)
-Done: structure, migrations, board data, secure dice, socket skeleton, design tokens, jelly motion variants.
-Next: auth routes, full rules engine (rent, auctions, build, mortgage, trade, jail, bankruptcy), room CRUD, reconnection, UI screens, tests.
+## Где что лежит
+- `data/board.json` — **единственный источник данных поля**: 40 клеток, группы, цвета, цены, ренты, эмблемы. Сервер читает его через `board.js`, браузер — через `/data/board.json`. Структура проверяется `data/board-validate.js` при старте и в тестах. Чтобы переименовать клетку или поменять цену — правьте только этот файл.
+- `server.js` — правила и комнаты. `test/` — тесты.
+- `public/index.html`, `css/yozmaz.css`, `js/app.js` — интерфейс (вкладки «Играть», «Правила», «Профиль», «Настройки», «Проект»; в игре — «Меню» с журналом, чатом, правилами, настройками).
+- `public/js/emblems.js` — набор нарисованных эмблем (один источник для canvas и SVG), `textures.js` — клетки/центр/колоды, `models.js` — 8 фишек и кубики, `board3d.js` — сцена, `toon.js` — сел-шейдинг и контур.
+- `public/brand/` — знак пользователя (прозрачные PNG `mark-cream.png`, `mark-ink.png`).
+
+## Кот-маскот
+Файла кота в присланных материалах не было. Положите PNG с прозрачным фоном в `public/brand/mascot.png` — он сам появится на экране входа, в профиле и в реакциях на события. Без файла показывается подписанная пустая рамка, ничего не подделывается.
+
+## Что осталось за рамками
+Дома и отели, закладка, обмен, аукционы, выбор фишки, звук, лобби-список публичных комнат. Шрифты только системные (без внешних загрузок), поэтому заголовки зависят от установленных на устройстве Rockwell/Impact и подбираются запасными.
